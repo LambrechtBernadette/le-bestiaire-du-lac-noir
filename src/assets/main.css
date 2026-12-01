@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at 50% -10%,
+    #1f4a42 0%,
+    #0d1f1c 45%,
+    #050b0a 100%
+  );
+  background-attachment: fixed;
+  color: #e8dcb8;
+}
+.poster-title {
+  font-family: "Creepster", cursive;
+  color: #d9a441;
+}
