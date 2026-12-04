@@ -6,11 +6,9 @@ defineProps({
 
     },
 })
-// la prop creature fournit le sdonnées propres à chaque carte, true c'est pour rendre la carte obligatoire elle en a besoin pour afficherdes infomations comme creature.name.
-//nous sommes dans l'enfant et sont parent est BestiaryVieuw.vue
+// la prop creature fournit les données propres à chaque carte, true c'est pour rendre la carte obligatoire elle en a besoin pour afficher des infomations comme creature.name.
+//nous sommes dans l'enfant et sont parent est BestiaryView.vue
 </script>
-
-
 
 <template> 
 
