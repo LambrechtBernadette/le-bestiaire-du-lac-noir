@@ -1,9 +1,19 @@
 <script setup>
-import { RouterView } from 'vue-router'
+
 import Header from './components/Header.vue'
+import { RouterView } from 'vue-router'
+import Footer from './components/Footer.vue'
+
 </script>
 
 <template>
-  <Header />
+
+<Header />
+<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-10">
   <RouterView />
+</main>
+<Footer />
+
 </template>
+
+<style scoped></style>

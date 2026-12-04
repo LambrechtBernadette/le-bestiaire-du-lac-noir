@@ -14,3 +14,4 @@ const router = createRouter({
 })
 
 export default router
+//permet à main.js d’importer le routeur. Ensuite, app.use(router) l’installe dans l’application.
