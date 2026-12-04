@@ -1,10 +1,15 @@
 <script setup>
+import { useBestiaryStore } from '../stores/bestiary';
+const bestiary = useBestiaryStore()
+
 defineProps({
     creature: {
         type: Object,
         required: true,
 
     },
+
+    
 })
 // la prop creature fournit les données propres à chaque carte, true c'est pour rendre la carte obligatoire elle en a besoin pour afficher des infomations comme creature.name.
 //nous sommes dans l'enfant et sont parent est BestiaryView.vue
@@ -52,6 +57,7 @@ defineProps({
               <button
                 v-if="creature.isFavorite"
                 type="button"
+                @click="bestiary.toggleFavorite(creature.id)""
                 class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier"
               >
                 ♥ En favori
@@ -59,6 +65,7 @@ defineProps({
               <button
                 v-else
                 type="button"
+                @click="bestiary.toggleFavorite(creature.id)"
                 class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier"
               >
                 ♡ Ajouter aux favoris
