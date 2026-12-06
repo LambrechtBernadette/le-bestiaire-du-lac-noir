@@ -83,11 +83,15 @@ export const useBestiaryStore = defineStore('bestiary', () => {
         const creature = creatures.value.find(data => data.id === id)
 
         if (creature) {
+            // Inverse le statut de favori de la créature trouvée.
             creature.isFavorite = !creature.isFavorite
         }
     }
-    //cherche la créature qui a le bon identifiant. Le ! inverse son statut : false devient true
 
 
-    return { creatures, toggleFavorite }
+    function remove(id) {
+        creatures.value = creatures.value.filter((creature) => creature.id !==id)
+    }
+
+    return {creatures, toggleFavorite, remove }
 })

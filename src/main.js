@@ -11,4 +11,6 @@ app.use(createPinia())
 
 useBestiaryStore()
 app.use(router)
+//installe Vue Router dans l'application
 app.mount('#app')
+//affice App.vue dasn le <div id="app"de l'index.html

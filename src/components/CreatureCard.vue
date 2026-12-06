@@ -57,7 +57,7 @@ defineProps({
               <button
                 v-if="creature.isFavorite"
                 type="button"
-                @click="bestiary.toggleFavorite(creature.id)""
+                @click="bestiary.toggleFavorite(creature.id)"
                 class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier"
               >
                 ♥ En favori
@@ -72,9 +72,11 @@ defineProps({
               </button>
               <button
                 type="button"
+                @click="bestiary.remove(creature.id)"
                 :aria-label="'Bannir ' + creature.name"
                 class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
               >
+                <!-- je garde les attributs des boutons car le composant a déjà const bestiary = useBestiaryStore() dans son <script setup>. -->
                 ✕ Bannir
               </button>
             </div>
