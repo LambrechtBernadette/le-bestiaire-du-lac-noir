@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useBestiaryStore = defineStore('bestiary', () => {
@@ -93,5 +93,31 @@ export const useBestiaryStore = defineStore('bestiary', () => {
         creatures.value = creatures.value.filter((creature) => creature.id !==id)
     }
 
-    return {creatures, toggleFavorite, remove }
+    const favorites = computed(() => creatures.value.filter((creature) => creature.isFavorite),)
+
+    //Quand je cliques sur le cœur et que isFavorite change, Vue actualise la liste des favoris. La liste des favoris se reclacule à partir des créatures du bestiaire.
+
+    const favoritesCount = computed(() => favorites.value.length) 
+
+    const totalHp = computed(() => favorites.value.reduce((total, creature) => total + creature.hp, 0),)
+
+    //reduce fait l’addition des PV de tous les favoris, en partant de 0.
+    //computed fait suivre le résultat quand la liste des favoris change.
+    //reduce(...) parcourt ce tableau pour produire un seul nombre, il fait l'addition.
+    //Par exemple, La Chose des roseaux donne un total de 40 PV. Si tu ajoutes Le Veilleur du phare, le total passe à 95 PV. Si tu retires La Chose, il redescend à 55 PV.
+    //Tu modifies les favoris dans Pinia. Vue recalcule le total, et ton <dd> affiche le nouveau résultat.
+
+    const totalAttack = computed(() =>
+         favorites.value.reduce((total, creature) => total + creature.attack, 0),)
+    
+    const averageAttack = computed(() => {
+        if (favoritesCount.value ===0){
+            return 0
+        }
+        return totalAttack.value /  favoritesCount.value
+
+
+    })
+
+    return { creatures, toggleFavorite, remove, favorites, favoritesCount, totalHp, totalAttack, averageAttack }
 })
