@@ -1,3 +1,7 @@
+<script setup>
+import { RouterLink } from 'vue-router'
+</script>
+
 <template>
   <header class="border-b-4 border-double border-papier/50 bg-abysse/70">
     <div
@@ -13,16 +17,19 @@
         >
       </a>
       <nav class="flex gap-3 font-display text-xl tracking-widest">
-        <a
-          href="#bestiaire"
-          class="border-2 border-ocre bg-ocre px-4 py-1 text-encre"
-          >Bestiaire</a
-        >
-        <a
-          href="#invocation"
-          class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
-          >Invoquer</a
-        >
+      <RouterLink
+        :to="{ name: 'bestiary' }"
+        class="border-2 border-ocre bg-ocre px-4 py-1 text-encre"
+      >
+      Bestiaire
+      </RouterLink>
+
+      <RouterLink
+      :to="{ name: 'invocation' }"
+      class="border-2 border-papier/70 px-4 py-1 hover:border-ocre hover:text-ocre"
+      >
+        Invoquer
+    </RouterLink>
       </nav>
     </div>
   </header>

@@ -10,6 +10,13 @@ const router = createRouter({
       // La vue est chargée lorsque le routeur en a besoin.
       component: () => import('../views/BestiaryView.vue'),
     },
+
+    {
+      path: '/invoquer',
+      name: 'invocation',
+      // La vue est chargée lorsque le routeur en a besoin.
+      component: () => import('../views/InvocationView.vue'),
+    },
   ],
 })
 
