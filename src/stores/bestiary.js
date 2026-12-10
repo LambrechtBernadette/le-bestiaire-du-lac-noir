@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useBestiaryStore = defineStore('bestiary', () => {
@@ -115,28 +115,79 @@ export const useBestiaryStore = defineStore('bestiary', () => {
       return 0
     }
     return totalAttack.value /  favoritesCount.value
-
-
   })
   //sert à ajouter une nouvelle créature au tableau creatures, InvocationView.vue vérififie la saisie, si un champ est invalide il affiche une erreur, si tout es valide il envoie les données à bestiary.addCreature(...)
   //bestiary.js ajoute la créature. L'action addCréature atribue le numéro 7, lui
   //donne isFavorite: false, et l'ajoute à creatures avec le push. Le compteur passe ensuite à 8 pour le prochain ajout. Le formulaire nous ramène au bestiaire. CreaturesList.vue lit déjà creatures dans Pinia. Sa boucle v-for affiche donc la nouvelle carte. MM logique pour Bannir,
   const nextId = ref(7)
 
-  function addCreature(newCreature) {
-    creatures.value.push({
-      id: nextId.value,
-      name: newCreature.name,
-      type: newCreature.type,
-      legend: newCreature.legend,
-      hp: newCreature.hp,
-      attack: newCreature.attack,
-      defense: newCreature.defense,
-      isFavorite: false,
-    })
-    nextId.value += 1
+  function isSavedCreatureValid(creature, nextId) {
+    if (!creature) return false
+
+    const texts = [creature.name, creature.type, creature.legend]
+    const numbers = [creature.hp, creature.attack, creature.defense]
+
+    return (
+      Number.isInteger(creature.id) &&
+      creature.id > 0 &&
+      creature.id < nextId &&
+      texts.every((text) => typeof text === 'string') &&
+      numbers.every((number) => Number.isFinite(number)) &&
+      typeof creature.isFavorite === 'boolean'
+    )
   }
 
+  try {
+    const savedText = localStorage.getItem('bestiaire-v1')
+    //getItem cherche la sauvegarde. S’il ne trouve rien, il renvoie null et le store garde les six créatures de départ.Ouvre ton Bestiaire à http://localhost:5173/#/ et mets une créature en favori pour déclencher la sauvegarde.
+    //faire inspecter la page → Stockage local → http://localhost:5173.
+    //Chercher bestiaire-v1 dans la colonne Clé. Sa valeur contient la liste des créatures et nextId.
+    if (savedText !== null) {
+      const saved = JSON.parse(savedText)
+      //JSON.parse fait l’inverse de JSON.stringify : il transforme le texte sauvegardé en objet JavaScript
+
+      if (
+        saved &&
+        Array.isArray(saved.creatures) &&
+        Number.isInteger(saved.nextId) &&
+        saved.nextId >= 7 &&
+        saved.creatures.every((creature) => isSavedCreatureValid(creature, saved.nextId))
+      ) {
+        creatures.value = saved.creatures
+        nextId.value = saved.nextId
+      }
+      //Les deux affectations remettent dans Pinia la liste sauvegardée et le prochain numéro. Les favoris sont déjà dans la liste, grâce à isFavorite
+    }
+  } catch {
+    // Conserve les valeurs par défaut si la sauvegarde ne peut pas être lue.
+  }
+
+  function addCreature(newCreature) {
+    creatures.value.push({
+      ...newCreature,
+      id: nextId.value,
+      isFavorite: false,
+    })
+    //les ... recopient les champs de l'objet newCreature dans le nouvel objet. On écrit id et isFavorite après pour quele store fixe lui-même le numéro et le statur de départ
+
+    nextId.value += 1
+  }
+  watch(
+    [creatures, nextId],
+    //indique les deux données à surveiller.
+    () => {
+      const save = {
+        creatures: creatures.value,
+        nextId: nextId.value,
+      }
+
+      localStorage.setItem('bestiaire-v1', JSON.stringify(save))
+      //Json tansforme l'ojet en texte, le format que localStorage peut conserver. bestiaire-v1 est le nom sous lequel on retrouvera cette sauvegarde
+    },
+    { deep: true },
+  )
+  //si je clique sur le coeur d'une carte, Pinia change isFavorite à l'intérieur de l'objet de cette creature, grâce à deep: true, watch voit ce changement même si le tableau reste le même. Il lance alors la saugevarde.
+  //En résumé : Le formulaire envoie une créature à Pinia. Pinia lui donne un numéro et l’ajoute à la liste. watch déclenche la sauvegarde quand la liste change. Au rechargement, je restaure la liste et le prochain numéro.
 
   return { creatures, toggleFavorite, remove, favorites, favoritesCount, totalHp, totalAttack, averageAttack, addCreature }
 })
