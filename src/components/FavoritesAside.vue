@@ -16,7 +16,7 @@ const bestiary = useBestiaryStore()
     <h2 class="font-title text-3xl text-ocre">Mes favoris</h2>
     <hr class="my-4 border-papier/20" />
 
-    <!-- cette liste qui change est dans Pinia. Le panneau FavoritesAside.vue lit cette liste et Vue mets l'écran à jour. Au départ la liste des favoris est vide, elle contirent uniquement les créatures dont isFavorite vaut true. Au démarrage elles sont toutes à false, donc bestiary.favorites vaut [] et sa longueur vaut 0 puisque tableau vide. Magnifique ce store :-)  -->
+    <!-- cette liste qui change est dans Pinia. Le panneau FavoritesAside.vue lit cette liste et Vue mets l'écran à jour. Au départ la liste des favoris est vide, elle contirent uniquement les créatures dont isFavorite vaut true. Au démarrage elles sont toutes à false, donc bestiary.favorites vaut [] et sa longueur vaut 0 puisque tableau vide. Magnifique ce store  -->
     
     <ul v-if="bestiary.favorites.length > 0" class="space-y-3">
       <li
