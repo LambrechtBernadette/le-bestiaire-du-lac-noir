@@ -29,19 +29,19 @@ function validateForm() {
   const cleanName = name.value.trim()
 
   nameError.value = cleanName.length < 2 || cleanName.length > 30
-    ? 'Le nom doit contenir entre 2 et 30 caract?res.'
+    ? 'Le nom doit contenir entre 2 et 30 caractères.'
     : ''
   hpError.value = !Number.isFinite(hp.value) || hp.value < 1 || hp.value > 200
-    ? 'Les PV doivent ?tre un nombre entre 1 et 200.'
+    ? 'Les PV doivent être un nombre entre 1 et 200.'
     : ''
   attackError.value = !Number.isFinite(attack.value) || attack.value < 0 || attack.value > 50
-    ? "L'attaque doit ?tre un nombre entre 0 et 50."
+    ? "L'attaque doit être un nombre entre 0 et 50."
     : ''
   defenseError.value = !Number.isFinite(defense.value) || defense.value < 0 || defense.value > 50
-    ? 'La d?fense doit ?tre un nombre entre 0 et 50.'
+    ? 'La défense doit être un nombre entre 0 et 50.'
     : ''
   legendError.value = legend.value.length > 80
-    ? 'La l?gende ne doit pas d?passer 80 caract?res.'
+    ? 'La légende ne doit pas dépasser 80 caractères.'
     : ''
 
   if (nameError.value || hpError.value || attackError.value || defenseError.value || legendError.value) {

@@ -57,12 +57,12 @@ const bestiary = useBestiaryStore()
         <dd class="text-ocre">{{ bestiary.totalHp }}</dd>
       </div>
       <div class="flex justify-between font-display text-xl tracking-widest">
-        <dt>{{ bestiary.totalAttack }}</dt>
-        <dd class="text-ocre">30</dd>
+        <dt>ATTAQUE TOTALE</dt>
+        <dd class="text-ocre">{{ bestiary.totalAttack }}</dd>
       </div>
       <div class="flex justify-between font-display text-xl tracking-widest">
-        <dt>{{ bestiary.averageAttack.toFixed(1) }}</dt>
-        <dd class="text-ocre">15.0</dd>
+        <dt>ATTAQUE MOYENNE</dt>
+        <dd class="text-ocre">{{ bestiary.averageAttack.toFixed(1) }}</dd>
       </div>
     </dl>
   </aside>
